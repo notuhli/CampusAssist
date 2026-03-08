@@ -16,7 +16,7 @@ class NotificationRepositoryImpl @Inject constructor(
 ) : NotificationRepository {
 
     override fun getNotifications(userId: String): Flow<List<AppNotification>> =
-        dao.getNotificationsForUser(userId).map { it.map { e -> e.toDomain() } }
+        dao.getNotificationsForUser(userId).map { list -> list.map { it.toDomain() } }
 
     override fun getUnreadCount(userId: String): Flow<Int> =
         dao.getUnreadCount(userId)
@@ -24,9 +24,12 @@ class NotificationRepositoryImpl @Inject constructor(
     override suspend fun addNotification(notification: AppNotification) =
         dao.insertNotification(notification.toEntity())
 
-    override suspend fun markAsRead(id: Long) = dao.markAsRead(id)
+    override suspend fun markAsRead(id: Long) =
+        dao.markAsRead(id)
 
-    override suspend fun markAllAsRead(userId: String) = dao.markAllAsRead(userId)
+    override suspend fun markAllAsRead(userId: String) =
+        dao.markAllAsRead(userId)
 
-    override suspend fun clearAll(userId: String) = dao.clearAll(userId)
+    override suspend fun clearAll(userId: String) =
+        dao.clearAll(userId)
 }

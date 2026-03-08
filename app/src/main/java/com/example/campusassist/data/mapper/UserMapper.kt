@@ -8,28 +8,46 @@ import com.example.campusassist.domain.model.User
 import com.example.campusassist.domain.model.UserRole
 
 fun UserEntity.toDomain() = User(
-    id = id, name = name, email = email,
-    department = department, contactNumber = contactNumber,
+    id = id,
+    name = name,
+    email = email,
+    department = department,
+    contactNumber = contactNumber,
     role = UserRole.valueOf(role),
-    createdAt = createdAt, isActive = isActive
+    createdAt = createdAt,
+    isActive = isActive
 )
 
 fun User.toEntity(passwordHash: String) = UserEntity(
-    id = id, name = name, email = email,
-    department = department, contactNumber = contactNumber,
-    role = role.name, passwordHash = passwordHash,
-    createdAt = createdAt, isActive = isActive
+    id = id,
+    name = name,
+    email = email,
+    department = department,
+    contactNumber = contactNumber,
+    role = role.name,
+    passwordHash = passwordHash,
+    createdAt = createdAt,
+    isActive = isActive
 )
 
 fun NotificationEntity.toDomain() = AppNotification(
-    id = id, userId = userId, ticketId = ticketId,
-    title = title, message = message,
+    id = id,
+    userId = userId,
+    ticketId = ticketId,
+    title = title,
+    message = message,
     type = NotificationType.valueOf(type),
-    isRead = isRead, createdAt = createdAt
+    isRead = isRead,
+    createdAt = createdAt
 )
 
 fun AppNotification.toEntity() = NotificationEntity(
-    id = id, userId = userId, ticketId = ticketId,
-    title = title, message = message,
-    type = type.name, isRead = isRead, createdAt = createdAt
+    id = id,
+    userId = userId,
+    ticketId = ticketId,
+    title = title,
+    message = message,
+    type = type.name,
+    isRead = isRead,
+    createdAt = createdAt
 )

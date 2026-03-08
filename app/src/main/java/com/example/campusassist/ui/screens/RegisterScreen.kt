@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.campusassist.domain.model.UserRole
@@ -111,12 +112,14 @@ fun RegisterScreen(
                 KeyboardType.Password, isPassword = true)
 
             state.errorMessage?.let {
-                Text(it, color = CampusColors.PriorityHigh, fontSize = 13.sp,
+                Text(
+                    it, color = CampusColors.PriorityHigh, fontSize = 13.sp,
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(8.dp))
                         .background(CampusColors.PriorityHigh.copy(alpha = 0.1f))
-                        .padding(10.dp))
+                        .padding(10.dp)
+                )
             }
 
             Button(
@@ -129,8 +132,11 @@ fun RegisterScreen(
                     contentColor = CampusColors.NavyDeep
                 )
             ) {
-                if (state.isLoading) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = CampusColors.NavyDeep)
-                else Text("Create Account", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                if (state.isLoading) {
+                    CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = CampusColors.NavyDeep)
+                } else {
+                    Text("Create Account", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                }
             }
 
             Spacer(Modifier.height(16.dp))
@@ -156,6 +162,6 @@ fun RegisterField(
         colors = loginFieldColors(),
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-        visualTransformation = if (isPassword) PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None
+        visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None
     )
 }

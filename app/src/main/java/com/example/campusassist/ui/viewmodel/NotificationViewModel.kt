@@ -26,9 +26,13 @@ class NotificationViewModel @Inject constructor(
         .flatMapLatest { repository.getUnreadCount(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
 
-    fun setUser(userId: String) { _userId.value = userId }
+    fun setUser(userId: String) {
+        _userId.value = userId
+    }
 
-    fun markAsRead(id: Long) = viewModelScope.launch { repository.markAsRead(id) }
+    fun markAsRead(id: Long) = viewModelScope.launch {
+        repository.markAsRead(id)
+    }
 
     fun markAllAsRead() = viewModelScope.launch {
         _userId.value?.let { repository.markAllAsRead(it) }

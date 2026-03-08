@@ -23,12 +23,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.campusassist.ui.theme.CampusColors
 import com.example.campusassist.ui.viewmodel.AuthViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(
     viewModel: AuthViewModel,
@@ -50,7 +50,7 @@ fun LoginScreen(
                 )
             )
     ) {
-        // Decorative glow
+        // Decorative glows
         Box(
             modifier = Modifier
                 .size(300.dp)
@@ -58,8 +58,7 @@ fun LoginScreen(
                 .background(
                     brush = Brush.radialGradient(
                         colors = listOf(CampusColors.Amber.copy(alpha = 0.08f), Color.Transparent)
-                    ),
-                    shape = CircleShape
+                    ), shape = CircleShape
                 )
         )
         Box(
@@ -70,8 +69,7 @@ fun LoginScreen(
                 .background(
                     brush = Brush.radialGradient(
                         colors = listOf(CampusColors.CatIT.copy(alpha = 0.06f), Color.Transparent)
-                    ),
-                    shape = CircleShape
+                    ), shape = CircleShape
                 )
         )
 
@@ -82,7 +80,7 @@ fun LoginScreen(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Logo / App name
+            // Logo
             Box(
                 modifier = Modifier
                     .size(72.dp)
@@ -125,14 +123,8 @@ fun LoginScreen(
                     .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Text(
-                    "Sign In",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = CampusColors.TextPrimary
-                )
+                Text("Sign In", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = CampusColors.TextPrimary)
 
-                // Student ID field
                 OutlinedTextField(
                     value = studentId,
                     onValueChange = { studentId = it },
@@ -144,7 +136,6 @@ fun LoginScreen(
                     singleLine = true
                 )
 
-                // Password field
                 OutlinedTextField(
                     value = password,
                     onValueChange = { password = it },
@@ -154,8 +145,7 @@ fun LoginScreen(
                         IconButton(onClick = { passwordVisible = !passwordVisible }) {
                             Icon(
                                 if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                null,
-                                tint = CampusColors.TextSecondary
+                                null, tint = CampusColors.TextSecondary
                             )
                         }
                     },
@@ -193,7 +183,7 @@ fun LoginScreen(
                     )
                 ) {
                     if (authState.isLoading) {
-                        CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = CampusColors.NavyDeep)
+                        CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = CampusColors.NavyDeep)
                     } else {
                         Text("Sign In", fontWeight = FontWeight.Bold, fontSize = 15.sp)
                     }
@@ -203,11 +193,7 @@ fun LoginScreen(
             Spacer(Modifier.height(16.dp))
 
             TextButton(onClick = onNavigateToRegister) {
-                Text(
-                    "Don't have an account? Register",
-                    color = CampusColors.Amber,
-                    fontSize = 14.sp
-                )
+                Text("Don't have an account? Register", color = CampusColors.Amber, fontSize = 14.sp)
             }
         }
     }

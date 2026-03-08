@@ -27,12 +27,16 @@ fun AppNavigation() {
     val ticketViewModel : TicketViewModel       = hiltViewModel()
     val notifViewModel  : NotificationViewModel = hiltViewModel()
     val themeViewModel  : ThemeViewModel        = hiltViewModel()
+    val syncViewModel   : SyncViewModel         = hiltViewModel()
 
     val authState by authViewModel.authState.collectAsState()
 
     LaunchedEffect(authState.isLoggedIn) {
         if (authState.isLoggedIn) {
-            authState.currentUser?.let { notifViewModel.setUser(it.id) }
+            authState.currentUser?.let {
+                notifViewModel.setUser(it.id)
+                syncViewModel.setUser(it.id)   // start periodic sync
+            }
             navController.navigate(Screen.TicketList.route) {
                 popUpTo(Screen.Login.route) { inclusive = true }
             }
@@ -67,6 +71,7 @@ fun AppNavigation() {
                 onProfileClick = { navController.navigate(Screen.Profile.route) },
                 onNotificationsClick = { navController.navigate(Screen.Notifications.route) },
                 notifViewModel = notifViewModel,
+                syncViewModel = syncViewModel,
                 currentUser = authState.currentUser
             )
         }

@@ -3,10 +3,17 @@ package com.example.campusassist.di
 import android.content.Context
 import androidx.room.Room
 import com.example.campusassist.data.local.AppDatabase
+import com.example.campusassist.data.local.NetworkMonitor
 import com.example.campusassist.data.local.SessionManager
-import com.example.campusassist.data.local.dao.*
-import com.example.campusassist.data.repository.*
-import com.example.campusassist.domain.repository.*
+import com.example.campusassist.data.local.dao.NotificationDao
+import com.example.campusassist.data.local.dao.ServiceTicketDao
+import com.example.campusassist.data.local.dao.UserDao
+import com.example.campusassist.data.repository.NotificationRepositoryImpl
+import com.example.campusassist.data.repository.TicketRepositoryImpl
+import com.example.campusassist.data.repository.UserRepositoryImpl
+import com.example.campusassist.domain.repository.NotificationRepository
+import com.example.campusassist.domain.repository.TicketRepository
+import com.example.campusassist.domain.repository.UserRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -25,10 +32,20 @@ object DatabaseModule {
             .fallbackToDestructiveMigration()
             .build()
 
-    @Provides @Singleton fun provideTicketDao(db: AppDatabase) = db.serviceTicketDao()
-    @Provides @Singleton fun provideUserDao(db: AppDatabase) = db.userDao()
-    @Provides @Singleton fun provideNotifDao(db: AppDatabase) = db.notificationDao()
-    @Provides @Singleton fun provideSessionManager(@ApplicationContext ctx: Context) = SessionManager(ctx)
+    @Provides @Singleton
+    fun provideTicketDao(db: AppDatabase): ServiceTicketDao = db.serviceTicketDao()
+
+    @Provides @Singleton
+    fun provideUserDao(db: AppDatabase): UserDao = db.userDao()
+
+    @Provides @Singleton
+    fun provideNotifDao(db: AppDatabase): NotificationDao = db.notificationDao()
+
+    @Provides @Singleton
+    fun provideSessionManager(@ApplicationContext ctx: Context): SessionManager = SessionManager(ctx)
+
+    @Provides @Singleton
+    fun provideNetworkMonitor(@ApplicationContext ctx: Context): NetworkMonitor = NetworkMonitor(ctx)
 }
 
 @Module

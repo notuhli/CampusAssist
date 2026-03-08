@@ -48,9 +48,12 @@ fun TicketListScreen(
     onProfileClick: () -> Unit = {},
     onNotificationsClick: () -> Unit = {},
     notifViewModel: com.example.campusassist.ui.viewmodel.NotificationViewModel? = null,
+    syncViewModel: com.example.campusassist.ui.viewmodel.SyncViewModel? = null,
     currentUser: com.example.campusassist.domain.model.User? = null
 ) {
     val uiState by viewModel.listUiState.collectAsState()
+    val syncState by syncViewModel?.syncState?.collectAsState()
+        ?: remember { mutableStateOf(com.example.campusassist.ui.viewmodel.SyncUiState()) }
     var selectedFilter by remember { mutableStateOf<TicketStatus?>(null) }
 
     val filteredTickets = remember(uiState.tickets, selectedFilter) {
@@ -86,6 +89,13 @@ fun TicketListScreen(
                 onNotificationsClick = onNotificationsClick,
                 unreadCount = notifViewModel?.unreadCount?.collectAsState()?.value ?: 0,
                 currentUser = currentUser
+            )
+
+            // ── Sync Status Bar ───────────────────────────────────────────────
+            com.example.campusassist.ui.components.SyncStatusBar(
+                syncState = syncState,
+                onSyncNow = { syncViewModel?.syncNow() },
+                onDismiss = { syncViewModel?.dismissSyncBanner() }
             )
 
             // ── Stats Row ────────────────────────────────────────────────────

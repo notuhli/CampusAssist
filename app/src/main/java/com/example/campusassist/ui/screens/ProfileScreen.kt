@@ -68,7 +68,7 @@ fun ProfileScreen(
                 .verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Avatar + name card
+            // Avatar card
             Box(
                 modifier = Modifier.fillMaxWidth()
                     .clip(RoundedCornerShape(20.dp))
@@ -81,18 +81,12 @@ fun ProfileScreen(
                     .padding(20.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    // Avatar circle
                     Box(
                         modifier = Modifier.size(64.dp).clip(CircleShape)
                             .background(brush = Brush.linearGradient(colors = listOf(roleColor, roleColor.copy(alpha = 0.6f)))),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            user.name.take(2).uppercase(),
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 22.sp,
-                            color = CampusColors.NavyDeep
-                        )
+                        Text(user.name.take(2).uppercase(), fontWeight = FontWeight.ExtraBold, fontSize = 22.sp, color = CampusColors.NavyDeep)
                     }
                     Column {
                         Text(user.name, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurface)
@@ -110,7 +104,7 @@ fun ProfileScreen(
                 }
             }
 
-            // Info card
+            // Contact info
             DetailCard(title = "CONTACT INFO") {
                 InfoRow("Email", user.email.ifBlank { "—" })
                 Divider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f), modifier = Modifier.padding(vertical = 6.dp))
@@ -121,17 +115,10 @@ fun ProfileScreen(
 
             // Theme toggle
             DetailCard(title = "APPEARANCE") {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("LIGHT", "DARK", "SYSTEM").forEach { t ->
                         val isSelected = theme == t
-                        val icon = when (t) {
-                            "LIGHT"  -> Icons.Default.LightMode
-                            "DARK"   -> Icons.Default.DarkMode
-                            else     -> Icons.Default.LightMode
-                        }
+                        val icon = if (t == "DARK") Icons.Default.DarkMode else Icons.Default.LightMode
                         OutlinedButton(
                             onClick = { themeViewModel.setTheme(t) },
                             modifier = Modifier.weight(1f),
@@ -139,12 +126,6 @@ fun ProfileScreen(
                             colors = ButtonDefaults.outlinedButtonColors(
                                 containerColor = if (isSelected) CampusColors.Amber else Color.Transparent,
                                 contentColor = if (isSelected) CampusColors.NavyDeep else MaterialTheme.colorScheme.onSurfaceVariant
-                            ),
-                            border = ButtonDefaults.outlinedButtonBorder.copy(
-                                brush = Brush.linearGradient(
-                                    if (isSelected) listOf(CampusColors.Amber, CampusColors.Amber)
-                                    else listOf(MaterialTheme.colorScheme.outline, MaterialTheme.colorScheme.outline)
-                                )
                             )
                         ) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -156,7 +137,7 @@ fun ProfileScreen(
                 }
             }
 
-            // Logout
+            // Sign out button
             Button(
                 onClick = { showLogoutDialog = true },
                 modifier = Modifier.fillMaxWidth().height(50.dp),

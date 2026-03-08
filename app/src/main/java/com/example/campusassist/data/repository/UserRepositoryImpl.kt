@@ -30,10 +30,10 @@ class UserRepositoryImpl @Inject constructor(
         dao.updateUser(user.toEntity(password.sha256()))
 
     override fun getAllUsers(): Flow<List<User>> =
-        dao.getAllUsers().map { it.map { e -> e.toDomain() } }
+        dao.getAllUsers().map { list -> list.map { it.toDomain() } }
 
     override fun getUsersByRole(role: UserRole): Flow<List<User>> =
-        dao.getUsersByRole(role.name).map { it.map { e -> e.toDomain() } }
+        dao.getUsersByRole(role.name).map { list -> list.map { it.toDomain() } }
 
     private fun String.sha256(): String {
         val digest = MessageDigest.getInstance("SHA-256")
